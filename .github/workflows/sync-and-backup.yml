@@ -8,11 +8,15 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: sync-and-backup
+  cancel-in-progress: false
+
 jobs:
-  sync:
+  sync-git:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -27,11 +31,120 @@ jobs:
           git merge --no-edit upstream/main
           git push origin main --tags
 
+  mirror-releases:
+    runs-on: ubuntu-latest
+    needs: sync-git
+    if: ${{ !cancelled() }}
+    steps:
+      - name: Mirror GitHub Releases from CNCKitchen/ScanRuler
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          UPSTREAM_REPO: CNCKitchen/ScanRuler
+          FORK_REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+          import tempfile
+          import urllib.request
+
+          upstream = os.environ["UPSTREAM_REPO"]
+          fork = os.environ["FORK_REPO"]
+
+          def gh_api_paginated(endpoint):
+              out = subprocess.check_output(
+                  ["gh", "api", "--paginate", "--slurp", endpoint],
+                  text=True,
+              )
+              pages = json.loads(out) if out.strip() else []
+              items = []
+              for page in pages:
+                  if isinstance(page, list):
+                      items.extend(page)
+              return items
+
+          upstream_releases = [
+              r for r in gh_api_paginated(f"repos/{upstream}/releases")
+              if not r.get("draft")
+          ]
+          # Sort oldest -> newest so the newest non-prerelease becomes Latest
+          upstream_releases.sort(
+              key=lambda r: r.get("published_at") or r.get("created_at") or ""
+          )
+
+          fork_releases = {
+              r["tag_name"]: r
+              for r in gh_api_paginated(f"repos/{fork}/releases")
+          }
+          fork_tags = {
+              t["name"]
+              for t in gh_api_paginated(f"repos/{fork}/tags")
+          }
+
+          with tempfile.TemporaryDirectory() as tmpdir:
+              notes_path = os.path.join(tmpdir, "notes.md")
+              for rel in upstream_releases:
+                  tag = rel["tag_name"]
+                  if tag not in fork_tags:
+                      print(f"Skipping {tag}: tag not yet present on {fork}")
+                      continue
+
+                  title = rel.get("name") or tag
+                  body = rel.get("body") or ""
+                  is_prerelease = bool(rel.get("prerelease"))
+
+                  with open(notes_path, "w", encoding="utf-8") as f:
+                      f.write(body)
+
+                  if tag not in fork_releases:
+                      cmd = [
+                          "gh", "release", "create", tag,
+                          "--repo", fork,
+                          "--verify-tag",
+                          "--title", title,
+                          "--notes-file", notes_path,
+                      ]
+                      if is_prerelease:
+                          cmd.append("--prerelease")
+                      print(f"Creating release {tag} ({title})")
+                      subprocess.run(cmd, check=True)
+
+                      for asset in rel.get("assets") or []:
+                          asset_name = asset["name"]
+                          asset_url = asset["browser_download_url"]
+                          asset_path = os.path.join(tmpdir, asset_name)
+                          print(f"  Mirroring asset {asset_name}")
+                          urllib.request.urlretrieve(asset_url, asset_path)
+                          subprocess.run(
+                              [
+                                  "gh", "release", "upload", tag, asset_path,
+                                  "--repo", fork,
+                                  "--clobber",
+                              ],
+                              check=True,
+                          )
+                  else:
+                      existing = fork_releases[tag]
+                      existing_title = existing.get("name") or ""
+                      existing_body = existing.get("body") or ""
+                      if existing_title != title or existing_body != body:
+                          print(f"Updating release notes for {tag}")
+                          subprocess.run(
+                              [
+                                  "gh", "release", "edit", tag,
+                                  "--repo", fork,
+                                  "--title", title,
+                                  "--notes-file", notes_path,
+                              ],
+                              check=True,
+                          )
+          PY
+
   backup-metadata:
     runs-on: ubuntu-latest
-    needs: sync
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
@@ -50,10 +163,10 @@ jobs:
             git rm -rf . || true
           fi
           mkdir -p backup
-          gh api "repos/CNCKitchen/ScanRuler/releases" --paginate > backup/releases.json
-          gh api "repos/CNCKitchen/ScanRuler/issues?state=all" --paginate > backup/issues-and-prs.json
-          gh api "repos/CNCKitchen/ScanRuler/issues/comments" --paginate > backup/issue-comments.json
-          gh api "repos/CNCKitchen/ScanRuler/pulls/comments" --paginate > backup/pr-review-comments.json
+          gh api "repos/CNCKitchen/ScanRuler/releases" --paginate --slurp | jq 'add' > backup/releases.json
+          gh api "repos/CNCKitchen/ScanRuler/issues?state=all" --paginate --slurp | jq 'add' > backup/issues-and-prs.json
+          gh api "repos/CNCKitchen/ScanRuler/issues/comments" --paginate --slurp | jq 'add' > backup/issue-comments.json
+          gh api "repos/CNCKitchen/ScanRuler/pulls/comments" --paginate --slurp | jq 'add' > backup/pr-review-comments.json
           git add backup/
           if ! git diff --cached --quiet; then
             git commit -m "chore: update upstream metadata backup"

@@ -15416,5 +15416,52 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/CNCKitchen/ScanRuler/issues/comments/7461355759",
+    "html_url": "https://github.com/CNCKitchen/ScanRuler/issues/114#issuecomment-7461355759",
+    "issue_url": "https://api.github.com/repos/CNCKitchen/ScanRuler/issues/114",
+    "id": 7461355759,
+    "node_id": "IC_kwDOT3fSCc8AAAABvLtA7w",
+    "user": {
+      "login": "ImagineerNL",
+      "id": 62603552,
+      "node_id": "MDQ6VXNlcjYyNjAzNTUy",
+      "avatar_url": "https://avatars.githubusercontent.com/u/62603552?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ImagineerNL",
+      "html_url": "https://github.com/ImagineerNL",
+      "followers_url": "https://api.github.com/users/ImagineerNL/followers",
+      "following_url": "https://api.github.com/users/ImagineerNL/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ImagineerNL/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ImagineerNL/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ImagineerNL/subscriptions",
+      "organizations_url": "https://api.github.com/users/ImagineerNL/orgs",
+      "repos_url": "https://api.github.com/users/ImagineerNL/repos",
+      "events_url": "https://api.github.com/users/ImagineerNL/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ImagineerNL/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-06T17:09:26Z",
+    "updated_at": "2026-12-06T17:09:26Z",
+    "body": "> Raise it past the size of your hole, then click that hole's ring to close it alone, with Patch → Curved so the patch continues the bend of the surface around it.\n\nThank you, that works indeed.\n\nrenaming the issue for that new feature is perfect, thanks",
+    "author_association": "NONE",
+    "pin": null,
+    "reactions": {
+      "url": "https://api.github.com/repos/CNCKitchen/ScanRuler/issues/comments/7461355759/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]

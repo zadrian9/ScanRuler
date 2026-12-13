@@ -16288,5 +16288,51 @@
     },
     "performed_via_github_app": null,
     "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/CNCKitchen/ScanRuler/issues/comments/7663004276",
+    "html_url": "https://github.com/CNCKitchen/ScanRuler/pull/155#issuecomment-7663004276",
+    "issue_url": "https://api.github.com/repos/CNCKitchen/ScanRuler/issues/155",
+    "id": 7663004276,
+    "node_id": "IC_kwDOT3fSCc8AAAAByMAqdA",
+    "user": {
+      "login": "PockyBum522",
+      "id": 1970959,
+      "node_id": "MDQ6VXNlcjE5NzA5NTk=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1970959?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/PockyBum522",
+      "html_url": "https://github.com/PockyBum522",
+      "followers_url": "https://api.github.com/users/PockyBum522/followers",
+      "following_url": "https://api.github.com/users/PockyBum522/following{/other_user}",
+      "gists_url": "https://api.github.com/users/PockyBum522/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/PockyBum522/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/PockyBum522/subscriptions",
+      "organizations_url": "https://api.github.com/users/PockyBum522/orgs",
+      "repos_url": "https://api.github.com/users/PockyBum522/repos",
+      "events_url": "https://api.github.com/users/PockyBum522/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/PockyBum522/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "created_at": "2026-12-13T00:41:22Z",
+    "updated_at": "2026-12-13T00:41:22Z",
+    "body": "Love it, thank you.",
+    "author_association": "CONTRIBUTOR",
+    "reactions": {
+      "url": "https://api.github.com/repos/CNCKitchen/ScanRuler/issues/comments/7663004276/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "performed_via_github_app": null,
+    "minimized": null
   }
 ]

@@ -16636,8 +16636,8 @@
       "site_admin": false
     },
     "created_at": "2026-12-29T21:18:38Z",
-    "updated_at": "2026-12-29T21:18:38Z",
-    "body": "Thank you for the pull request. ScanRuler is dual-licensed (AGPL and commercial), which only works if its author may license every line of it, so a short [Contributor License Agreement](https://github.com/CNCKitchen/scanruler/blob/main/CLA.md) is needed once. You keep your copyright. To sign, reply with the sentence below exactly:\n   - - -\n   I agree to CLA.md\n   - - -\n   <sub>You can retrigger this bot by commenting **recheck** in this Pull Request. </sub><sub>Posted by the **CLA Assistant Lite bot**.</sub>",
+    "updated_at": "2026-12-30T15:43:03Z",
+    "body": "All contributors have signed the CLA. Thank you.<br/><sub>Posted by the ****CLA Assistant Lite bot****.</sub>",
     "author_association": "CONTRIBUTOR",
     "reactions": {
       "url": "https://api.github.com/repos/CNCKitchen/ScanRuler/issues/comments/8200196409/reactions",
